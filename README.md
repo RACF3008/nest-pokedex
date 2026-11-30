@@ -17,7 +17,7 @@ npm i
 npm i -g @nestjs/cli
 ```
 
-3. Levantar la BD
+4. Levantar la BD
 
 ```
 docker-compose up -d
