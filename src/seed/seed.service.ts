@@ -24,21 +24,19 @@ export class SeedService {
       'https://pokeapi.co/api/v2/pokemon?limit=100',
     );
 
-    const insertPromisesArray: Promise<unknown>[] = [];
+    const pokemonToInsert: { name: string; no: number }[] = [];
 
     data.results.forEach(({ name, url }) => {
       // Obtenemos el numero de la URL
       const segments = url.split('/');
       const no: number = +segments[segments.length - 2];
 
-      // await this.pokemonModel.create({ name, no }); Forma lenta de hacerla
-
-      // Se crea una promesa de insercion
-      insertPromisesArray.push(this.pokemonModel.create({ name, no }));
+      // Se insertan los registros al arreglo
+      pokemonToInsert.push({ name, no });
     });
 
-    //De forma más eficiente, insertamos todos los datos en paralelo
-    await Promise.all(insertPromisesArray);
+    //De forma más eficiente, insertamos todos los datos
+    await this.pokemonModel.insertMany(pokemonToInsert);
 
     return 'Seed executed';
   }
