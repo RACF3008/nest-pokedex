@@ -5,7 +5,12 @@
 # Ejecutar en desarrollo
 
 1. Clonar el repositorio
-2. Ejecutar
+
+```
+git clone https://github.com/RACF3008/nest-pokedex.git
+```
+
+2. Ejecutar instalación de paquetes
 
 ```
 npm i
